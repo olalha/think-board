@@ -5,8 +5,11 @@ before 1.0, a minor version may change things that are not backwards compatible.
 How versions and releases work: "Versioning and releases" in
 [docs/development.md](docs/development.md).
 
-## Unreleased
+## 0.7.4
 
+- **Security:** cross-spawn 7.1.2 (critical, GHSA-ghv9-86vm-4v8m, and two high advisories:
+  Windows-only command injection, so think on Linux was not exposed), ws 8.23.1 (high: memory
+  exhaustion), dompurify 3.5.0 (high), glob 14.0.7 and minimatch 11.0.9 (moderate).
 - **Fix:** the `think` command runs under macOS's `/bin/sh` (bash 3.2) again; it
   stopped with a syntax error there. CI now checks it with bash 3.2.
 
