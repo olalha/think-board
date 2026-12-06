@@ -54,7 +54,7 @@ describe("the think command", () => {
 
   it("says so when the app's address is not configured", async () => {
     const { think } = await start("");
-    expect((await think("new", "Notes")).stdout).toContain("link:   (none: the app's address is not configured");
+    expect((await think("new", "Notes")).stdout).toContain("link:   (none: the app address is not configured");
     await expect(think("url", "notes")).rejects.toMatchObject({ stderr: expect.stringContaining("THINK_PUBLIC_URL") });
   });
 });

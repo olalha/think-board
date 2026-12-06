@@ -5,6 +5,11 @@ before 1.0, a minor version may change things that are not backwards compatible.
 How versions and releases work: "Versioning and releases" in
 [docs/development.md](docs/development.md).
 
+## Unreleased
+
+- **Fix:** the `think` command runs under macOS's `/bin/sh` (bash 3.2) again; it
+  stopped with a syntax error there. CI now checks it with bash 3.2.
+
 ## 0.7.3
 
 - **Deploy:** `deploy/compose.platform.yml` for Dokploy, Coolify and similar: named

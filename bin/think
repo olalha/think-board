@@ -7,7 +7,9 @@
 # tab in the canvas chat. The canvas's own agent and outside agents use the
 # same commands. `think help` lists them; `think help <command>` explains one.
 #
-# Plain POSIX sh, no dependencies. It reaches the think server through files:
+# Plain POSIX sh, no dependencies; it must also run under macOS's /bin/sh
+# (bash 3.2), which CI checks. Bash 3.2 reads an apostrophe inside "${x:-…}"
+# as an opening quote: keep them out of such defaults. It reaches the think server through files:
 #   - the canvas's own agent (think sets THINK_CANVAS_DIR for it): request
 #     files in that canvas's .think/cli/ — its container sees only canvases;
 #   - everyone else: request files in ROOT/guests/. ROOT is THINK_ROOT, else
@@ -485,7 +487,7 @@ case "$cmd" in
     out=$(request "\"op\":\"create\",\"name\":\"$(json "$1")\",\"description\":\"$(json "${2:-}")\",\"as\":\"$(json "$AS")\"") || exit 1
     slug=$(printf '%s\n' "$out" | sed -n 1p)
     link=$(printf '%s\n' "$out" | sed -n 2p)
-    printf 'canvas: %s\nfolder: %s\nlink:   %s\n' "$slug" "$DATA/$slug" "${link:-(none: the app's address is not configured — THINK_PUBLIC_URL)}"
+    printf 'canvas: %s\nfolder: %s\nlink:   %s\n' "$slug" "$DATA/$slug" "${link:-(none: the app address is not configured — THINK_PUBLIC_URL)}"
     echo "next:   think join $slug --as ${AS:-<your name>}"
     ;;
   url)

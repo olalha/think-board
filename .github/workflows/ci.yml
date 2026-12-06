@@ -30,6 +30,18 @@ jobs:
         run: npx playwright install --with-deps chromium
       - run: npm run e2e
 
+  shells:
+    name: think runs under macOS's sh
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # macOS's /bin/sh is bash 3.2 in POSIX mode; the test job covers dash.
+      - run: |
+          docker run --rm -v "$PWD:/app:ro" -w /tmp \
+            bash:3.2.57@sha256:2556c2da19c32c1614d318645c73a7bf64d38be21cf69e98e3ca51f053983719 \
+            sh -c 'bash --posix -n /app/bin/think && bash --posix /app/bin/think help > /dev/null && bash --posix /app/bin/think help add > /dev/null'
+
   image:
     name: Docker image builds
     runs-on: ubuntu-24.04
