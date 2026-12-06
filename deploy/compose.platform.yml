@@ -23,7 +23,7 @@
 name: think
 
 x-common: &common
-  image: ${THINK_IMAGE:-ghcr.io/olalha/think-board:0.7.3@sha256:b184a5a24df101b03314f631f0f90f4167e8f67d8c26ce9e18e6321a9ae9aab9}
+  image: ${THINK_IMAGE:-ghcr.io/olalha/think-board:0.7.4@sha256:28716ac700c05665369d1a79245992a705cd05da617f8f2bd9e4326766156dd7}
   init: true
   restart: unless-stopped
   security_opt: ["no-new-privileges:true"]
